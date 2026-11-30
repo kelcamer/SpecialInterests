@@ -137,4 +137,16 @@ export const APPS = [
     pen: "amber",
     trace: "beams",
   },
+  {
+    id: "speedreader",
+    name: "PDF Speed Reader",
+    kicker: "Reading tool",
+    measures: "100 – 1000 wpm",
+    blurb:
+      "Paste a PDF link or drop in a file and it pulls out the text, copies it to your clipboard and flashes it one word at a time. Scanned pages are read with OCR, so image-only books work too.",
+    url: "https://kelcamer.github.io/speed-reader/",
+    repo: "speed-reader",
+    pen: "rose",
+    trace: "rsvp",
+  },
 ];

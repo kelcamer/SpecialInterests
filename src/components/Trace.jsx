@@ -233,7 +233,37 @@ function beams(w, h) {
   );
 }
 
-const KINDS = { steps, ticks, contour, diverging, histogram, sixteenths, tally, channels, tiles, beams };
+function rsvp(w, h) {
+  // Speed reading: one word at a time, its focus letter pinned to the centre
+  // mark (ticks above and below), with the words before and after fading out.
+  const lens = [4, 6, 3, 7, 5, 4, 6], c = 3, pivot = 2;
+  const bw = Math.max(2, w / 34), g = bw * 0.3, bh = h * 0.34, gap = bw * 2.2;
+  const unit = bw + g, cx = w / 2, y = (h - bh) / 2;
+  const fade = [1, 0.42, 0.22, 0.12];
+  // x of the first block of each word, laid out outward from the centre word
+  const start = [];
+  start[c] = cx - bw / 2 - pivot * unit;
+  for (let i = c + 1; i < lens.length; i++) start[i] = start[i - 1] + lens[i - 1] * unit + gap;
+  for (let i = c - 1; i >= 0; i--) start[i] = start[i + 1] - lens[i] * unit - gap;
+  return (
+    <>
+      <line x1={cx} y1="0" x2={cx} y2={h * 0.2} strokeWidth="1.8" vectorEffect="non-scaling-stroke" style={{ stroke: "currentColor" }} />
+      <line x1={cx} y1={h * 0.8} x2={cx} y2={h} strokeWidth="1.8" vectorEffect="non-scaling-stroke" style={{ stroke: "currentColor" }} />
+      {lens.flatMap((n, i) =>
+        Array.from({ length: n }, (_, k) => {
+          const isPivot = i === c && k === pivot;
+          return (
+            <rect key={`${i}-${k}`} x={start[i] + k * unit} y={isPivot ? y - h * 0.06 : y}
+              width={bw} height={isPivot ? bh + h * 0.12 : bh} rx={Math.min(2, bw / 4)}
+              fill="currentColor" opacity={isPivot ? 1 : i === c ? 0.55 : fade[Math.abs(i - c)]} />
+          );
+        })
+      )}
+    </>
+  );
+}
+
+const KINDS = { steps, ticks, contour, diverging, histogram, sixteenths, tally, channels, tiles, beams, rsvp };
 
 export default function Trace({ kind, w = 240, h = 44, className = "" }) {
   const draw = KINDS[kind] || steps;
