@@ -149,4 +149,16 @@ export const APPS = [
     pen: "rose",
     trace: "rsvp",
   },
+  {
+    id: "guitar",
+    name: "Guitar Simulator",
+    kicker: "Instrument",
+    measures: "6 strings · 16-step strums",
+    blurb:
+      "A playable six-string fretboard: click or drag across the strings to pluck, pick a chord to strum it, and build your own 16-step strum pattern with downs, ups, accents and muted chops. Flip the board between player and default perspective.",
+    url: "https://kelcamer.github.io/guitar_simulator/",
+    repo: "guitar_simulator",
+    pen: "green",
+    trace: "strums",
+  },
 ];

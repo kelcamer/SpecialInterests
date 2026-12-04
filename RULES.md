@@ -58,6 +58,7 @@ Defined in [`src/components/Trace.jsx`](src/components/Trace.jsx):
 | `diverging` | bars either side of a midline | values that run high or low |
 | `histogram` | bars off a baseline | counts per period |
 | `sixteenths` | a 16-step grid | rhythm |
+| `strums` | down and up strokes on a 16-step grid | strum patterns |
 | `tally` | five-bar gates | a running score |
 | `channels` | four stacked live traces, one of them noisy | multi-channel recording |
 | `tiles` | rows of fixed-width letter blocks | words as colour strips |

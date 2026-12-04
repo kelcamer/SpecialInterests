@@ -130,6 +130,34 @@ function sixteenths(w, h) {
   );
 }
 
+function strums(w, h) {
+  // One bar of a strum pattern on sixteenths: down strokes hang from the top,
+  // up strokes rise from the bottom, accented downs run the full height.
+  const pat = ["A",0,0,0,"D",0,"U",0,0,0,"U",0,"D",0,"U",0];
+  const step = w / 16, bw = Math.max(1.8, step * 0.34);
+  return (
+    <>
+      {[4, 8, 12].map((i) => (
+        <line key={i} x1={i * step} y1="0" x2={i * step} y2={h}
+          strokeWidth="1" opacity="0.22" vectorEffect="non-scaling-stroke"
+          style={{ stroke: "currentColor" }} />
+      ))}
+      <line x1="0" y1={h / 2} x2={w} y2={h / 2} strokeWidth="1" opacity="0.3"
+        vectorEffect="non-scaling-stroke" style={{ stroke: "currentColor" }} />
+      {pat.map((k, i) => {
+        if (!k) return null;
+        const x = i * step + (step - bw) / 2;
+        const up = k === "U";
+        const len = k === "A" ? h - 4 : up ? h * 0.38 : h * 0.62;
+        return (
+          <rect key={i} x={x} y={up ? h - 2 - len : 2} width={bw} height={len}
+            rx={bw / 2} fill="currentColor" opacity={up ? 0.55 : 0.95} />
+        );
+      })}
+    </>
+  );
+}
+
 function tally(w, h) {
   // Five-bar gates, the way a record like this actually gets kept.
   const groups = Math.max(3, Math.floor(w / 34));
@@ -263,7 +291,7 @@ function rsvp(w, h) {
   );
 }
 
-const KINDS = { steps, ticks, contour, diverging, histogram, sixteenths, tally, channels, tiles, beams, rsvp };
+const KINDS = { steps, ticks, contour, diverging, histogram, sixteenths, strums, tally, channels, tiles, beams, rsvp };
 
 export default function Trace({ kind, w = 240, h = 44, className = "" }) {
   const draw = KINDS[kind] || steps;

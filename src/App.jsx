@@ -35,8 +35,8 @@ export default function App() {
         </h1>
 
         <p className="standfirst">
-          Eleven things I got obsessed with and then built. Mostly neuroscience,
-          one about drums, one spy game, and one about my mother's opinion of
+          Thirteen things I got obsessed with and then built. Mostly neuroscience,
+          one about drums, one about guitar, one spy game, and one about my mother's opinion of
           the things that her friends do. Everything runs in the browser, nothing to install or sign
           up for.
         </p>
